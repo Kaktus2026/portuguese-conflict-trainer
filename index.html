@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>欧洲葡语高压场景沟通训练器</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --soft: #f1f5f9; --muted: #64748b; --text: #0f172a;
+      --border: #e2e8f0; --accent: #10b981; --accent-2: #0f172a; --warn-bg: #fffbeb;
+      --warn-border: #fde68a; --shadow: 0 12px 30px rgba(15, 23, 42, .06); --r: 24px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 18px; }
+    h1 { margin: 0 0 10px; font-size: clamp(28px, 4vw, 44px); line-height: 1.12; letter-spacing: -.02em; }
+    .lead { color: var(--muted); max-width: 1040px; font-size: 16px; }
+    .alert { margin-top: 18px; border:1px solid var(--warn-border); background: var(--warn-bg); border-radius: 16px; padding: 14px 16px; color: #854d0e; font-size: 14px; }
+    .layout { display:grid; grid-template-columns: 380px 1fr; gap:22px; margin-top: 22px; align-items:start; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius: var(--r); box-shadow: var(--shadow); overflow:hidden; }
+    .card-head { padding: 22px 22px 10px; } .card-title { font-size: 22px; font-weight: 800; margin: 0 0 4px; } .card-desc { margin:0; color: var(--muted); font-size: 14px; }
+    .card-body { padding: 18px 22px 22px; } .grid { display:grid; gap:18px; } .field label { display:block; margin-bottom:8px; font-size:14px; font-weight:700; }
+    select, input[type="range"] { width:100%; } select { padding:12px 14px; border-radius:16px; border:1px solid var(--border); background:#fff; color:var(--text); font-size:15px; } input[type="range"] { accent-color: var(--accent); }
+    .small { font-size:12px; color: var(--muted); margin-top: 6px; }
+    .toggle { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:12px 14px; border:1px solid var(--border); border-radius:18px; background:#fff; cursor:pointer; } .toggle b { font-size:14px; }
+    .switch { position:relative; width:58px; height:30px; border-radius:999px; background:#cbd5e1; flex:0 0 auto; transition: background .2s ease; } .switch::after { content:""; position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.13); transition: transform .2s ease; } .switch.on { background: var(--accent); } .switch.on::after { transform: translateX(28px); }
+    .btn-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; } .btn { appearance:none; border:none; background: var(--accent-2); color:#fff; border-radius:18px; padding:12px 16px; cursor:pointer; font-size:14px; font-weight:700; } .btn:hover { opacity:.95; } .btn.secondary { background:#e2e8f0; color:#0f172a; } .btn.green { background: var(--accent); color:#052e24; } .btn.light { background:#fff; color:#0f172a; border:1px solid rgba(255,255,255,.18); }
+    .status { font-size:13px; color:var(--muted); } .mode-box { border:1px dashed #cbd5e1; border-radius:18px; padding:12px 14px; background:#fff; } .mode-title { font-size:13px; font-weight:800; margin-bottom:6px; } .mode-desc { font-size:13px; color:var(--muted); }
+    .hero-card-top { display:flex; justify-content:space-between; align-items:center; gap:12px; padding: 22px; background: linear-gradient(135deg, #0f172a, #334155); color:#fff; flex-wrap:wrap; } .scene-tag { color: rgba(255,255,255,.8); font-size:14px; } .scene-title { font-size: clamp(24px, 3vw, 32px); font-weight: 800; margin: 2px 0 4px; } .scene-context { color: rgba(255,255,255,.82); font-size: 14px; }
+    .top-actions { display:flex; align-items:center; gap:12px; flex-wrap:wrap; } .timer-box { min-width:120px; padding:12px 16px; border-radius:18px; background: rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.12); } .timer-box.running { background: rgba(16,185,129,.18); border-color: rgba(167,243,208,.36); } .timer-label { font-size:12px; color: rgba(255,255,255,.8); } .timer-value { font-size: 32px; font-weight:800; line-height:1.1; }
+    .main-stack { display:grid; gap:22px; } .two-col { display:grid; grid-template-columns: 1fr 1fr; gap:18px; } .panel { border:1px solid var(--border); border-radius:24px; background: var(--soft); overflow:hidden; } .panel-head { padding:18px 18px 8px; display:flex; align-items:start; justify-content:space-between; gap:10px; } .panel-title { font-size:19px; font-weight:800; margin:0 0 4px; } .panel-badge { color:var(--muted); font-size:13px; } .panel-body { padding: 0 18px 18px; } .speech-box { min-height: 148px; border:1px solid var(--border); border-radius:18px; background:#fff; padding:16px; } .speech-text { font-size:18px; font-weight:700; line-height:1.7; } .translation { margin-top:12px; font-size:14px; color:var(--muted); } .muted-note { font-size:14px; color:var(--muted); } .helper-pill { display:inline-block; margin-top:10px; border-radius:999px; background:#eff6ff; color:#1e40af; padding:6px 10px; font-size:12px; }
+    .subgrid { display:grid; grid-template-columns:1fr 1fr; gap:18px; } .outline-box { background:#fff; border:1px dashed #cbd5e1; border-radius:18px; padding:16px; } .colloquial-tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; } .tag { background:#eef2ff; color:#3730a3; border-radius:999px; font-size:12px; padding:6px 10px; }
+    .record-grid { display:grid; grid-template-columns: 1.1fr .9fr; gap:22px; } .meter { width:100%; height:8px; border-radius:999px; background:#e2e8f0; overflow:hidden; } .meter > span { display:block; height:100%; width:0%; background: linear-gradient(90deg, #10b981, #34d399); transition: width .2s ease; } .audio-card { border:1px solid var(--border); border-radius:18px; padding:14px; background:#fff; } .audio-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; } audio { width:100%; margin-top: 12px; }
+    .bottom-grid { display:grid; grid-template-columns: 1.05fr .95fr; gap:22px; } .phrase-grid { display:grid; grid-template-columns: 1fr 1fr; gap:14px; } .group { background: var(--soft); border:1px solid var(--border); border-radius:20px; padding:14px; } .group-title { font-weight:800; margin-bottom:10px; } .phrase-item { width:100%; text-align:left; border:1px solid var(--border); background:#fff; border-radius:16px; padding:12px 13px; margin-bottom:10px; cursor:pointer; } .phrase-item:last-child { margin-bottom:0; } .phrase-de { font-size:14px; font-weight:700; line-height:1.6; } .phrase-zh { font-size:12px; color:var(--muted); margin-top:4px; } .tip-box { padding:15px 16px; background:var(--soft); border:1px solid var(--border); border-radius:18px; } .tip-box.green { background:#ecfdf5; border-color:#bbf7d0; } .tip-title { font-weight:800; margin-bottom:6px; } ul { margin:0; padding-left: 18px; } li { margin: 6px 0; }
+    @media (max-width: 1160px) { .layout, .two-col, .subgrid, .record-grid, .bottom-grid, .phrase-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 780px) { .container { padding:14px; } .btn-row { grid-template-columns:1fr; } .card-head, .card-body, .hero-card-top, .panel-head, .panel-body { padding-left:16px; padding-right:16px; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section>
+      <h1>欧洲葡语高压场景沟通训练器</h1>
+      <div class="lead">By 抽象的Kaktus🌵｜欧洲葡萄牙语口语版：海外生活场景找茬与回怼</div>
+      <div class="alert">目标：维护自身权益、积极解决沟通问题。所有回应均保持礼貌、坚定，不辱骂、不威胁、不违法。注：本网页使用欧洲葡萄牙语，与巴西葡语在用词和语序上会有差异。</div>
+    </section>
+    <div class="layout">
+      <aside class="card">
+        <div class="card-head"><div class="card-title">训练设置</div><p class="card-desc">选择场景、语速与欧洲葡语口语风格模式</p></div>
+        <div class="card-body grid">
+          <div class="field"><label for="sceneSelect">场景</label><select id="sceneSelect"></select></div>
+          <div class="field"><label for="modeSelect">口语风格模式</label><select id="modeSelect"><option value="neutro">neutro（偏标准）</option><option value="coloquial">coloquial（日常口语）</option><option value="impaciente">impaciente（更急更冲）</option><option value="passivo">passivo-agressivo（阴阳怪气 / 被动攻击）</option></select></div>
+          <div class="mode-box"><div class="mode-title">当前模式说明</div><div class="mode-desc" id="modeDesc">—</div></div>
+          <div class="field"><label for="speedRange">基础语速：<span id="speedLabel">1.00x</span></label><input id="speedRange" type="range" min="0.85" max="1.35" step="0.05" value="1.00" /></div>
+          <button type="button" class="toggle" id="toggleSubtitles"><b>字幕（葡语）</b><span class="switch" id="switchSubtitles"></span></button>
+          <button type="button" class="toggle" id="toggleChinese"><b>中文提示</b><span class="switch on" id="switchChinese"></span></button>
+          <div class="btn-row"><button class="btn" id="btnNext">换一组</button><button class="btn secondary" id="btnReset">重置</button></div>
+          <div class="status" id="voiceStatus">语音状态：正在等待浏览器可用的欧洲葡语语音…</div><div class="status" id="recordingStatus">录音状态：待机</div>
+        </div>
+      </aside>
+      <main class="main-stack">
+        <section class="card">
+          <div class="hero-card-top"><div><div class="scene-tag">当前场景</div><div class="scene-title" id="sceneTitle">—</div><div class="scene-context" id="sceneContext">—</div><div class="colloquial-tags" id="modeTags"></div></div><div class="top-actions"><div class="timer-box" id="timerBox"><div class="timer-label">反应倒计时</div><div class="timer-value" id="timerValue">8s</div></div><button class="btn light" id="btnStart">开始 8 秒训练</button></div></div>
+          <div class="card-body grid">
+            <div class="two-col">
+              <section class="panel"><div class="panel-head"><div><div class="panel-title">对方的话（当前模式）</div><div class="panel-badge">听力输入</div></div><button class="btn secondary" id="playOpener">播放</button></div><div class="panel-body"><div class="speech-box"><div class="speech-text" id="openerText">—</div><div class="muted-note" id="openerNoSubtitle" style="display:none;">字幕已关闭。请点击播放，仅通过听力判断内容。</div><div class="translation" id="openerZh"></div></div></div></section>
+              <section class="panel"><div class="panel-head"><div><div class="panel-title">你的稳健回应</div><div class="panel-badge">推荐说法</div></div><button class="btn secondary" id="playResponse">播放</button></div><div class="panel-body"><div class="speech-box"><div class="speech-text" id="responseText">—</div><div class="translation" id="responseZh"></div></div></div></section>
+            </div>
+            <div class="subgrid">
+              <section class="panel"><div class="panel-head"><div><div class="panel-title">更强硬但仍然安全的边界表达</div><div class="panel-badge">适合对方持续无礼或语气很冲时使用</div></div></div><div class="panel-body grid"><div class="speech-box" style="min-height:auto;"><div class="speech-text" id="strongerText">—</div><div class="translation" id="strongerZh"></div></div><div style="display:flex; gap:10px; flex-wrap:wrap;"><button class="btn secondary" id="playStronger">朗读这句</button><button class="btn green" id="btnShadowStrong">跟读这句</button></div></div></section>
+              <section class="panel"><div class="panel-head"><div><div class="panel-title">即时反应任务</div><div class="panel-badge">先听对方一句，然后在 8 秒内自己用葡语说出回应</div></div></div><div class="panel-body grid"><div class="outline-box"><div class="muted-note">任务模板</div><ol><li>先稳住：<strong>Um momento, se faz favor.</strong></li><li>再设边界：<strong>Peço-lhe que fale comigo num tom normal.</strong></li><li>最后推进解决：<strong>Qual é exatamente o próximo passo?</strong></li></ol></div><div style="display:flex; gap:10px; flex-wrap:wrap;"><button class="btn" id="btnDrill">播放并开始训练</button><button class="btn secondary" id="btnNext2">随机新题</button></div></div></section>
+            </div>
+          </div>
+        </section>
+        <section class="record-grid">
+          <section class="card"><div class="card-head"><div class="card-title">麦克风录音 + 跟读</div><p class="card-desc">录下你自己的欧洲葡语，或者跟着示范句做 shadowing 训练。</p></div><div class="card-body grid"><div class="audio-card"><div style="font-weight:800; margin-bottom:6px;">当前录音目标</div><div class="muted-note" id="recordingTarget">暂未指定</div><div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:14px;"><div><div style="font-size:13px; color:var(--muted);">录音时长</div><div style="font-size:28px; font-weight:800;" id="recordTime">0:00</div></div><div style="min-width:160px; width:50%;"><div class="meter"><span id="recordMeter"></span></div><div class="small">这里只做简单动画提示，不做自动评分。</div></div></div><div class="audio-actions"><button class="btn green" id="btnRecordFree">开始自由录音</button><button class="btn secondary" id="btnStopRecord">停止录音</button><button class="btn secondary" id="btnPlayRecord">播放我的录音</button><button class="btn secondary" id="btnClearRecord">清空录音</button></div><audio id="userAudio" controls style="display:none;"></audio></div><div class="audio-card"><div style="font-weight:800; margin-bottom:6px;">Shadowing 跟读模式</div><div class="muted-note" id="shadowTarget">当前未开始跟读</div><div class="helper-pill" id="shadowPhase">状态：待机</div><div class="audio-actions"><button class="btn green" id="btnShadowOpener">跟读对方这句</button><button class="btn green" id="btnShadowResponse">跟读推荐回应</button><button class="btn secondary" id="btnCancelShadow">取消跟读</button></div></div></div></section>
+          <section class="card"><div class="card-head"><div class="card-title">四档口语风格说明</div><p class="card-desc">切换后，系统会把同一场景改写成不同欧洲葡语说话风格。</p></div><div class="card-body grid"><div class="tip-box"><div class="tip-title">neutro（偏标准）</div><div>较标准、较清晰，适合先建立基础理解。</div></div><div class="tip-box"><div class="tip-title">coloquial（日常口语）</div><div>更像葡萄牙现实生活里会听到的自然说法，加入“olhe / pronto / lá está”等口头语。</div></div><div class="tip-box"><div class="tip-title">impaciente（更急更冲）</div><div>语气更烦、更直接、更压迫，但仍然不辱骂、不威胁。</div></div><div class="tip-box green"><div class="tip-title">passivo-agressivo（阴阳怪气 / 被动攻击）</div><div>更像葡萄牙人常见的冷嘲、带刺、表面礼貌但有压力的表达，例如 Pois, claro / Está visto / Lá está / Com certeza，用于训练识别和稳住场面。</div></div></div></section>
+        </section>
+        <section class="bottom-grid"><section class="card"><div class="card-head"><div class="card-title">实用表达库</div><p class="card-desc">不靠脏话，也能在高压中保护自己、把话说清楚。</p></div><div class="card-body"><div class="phrase-grid" id="phraseGrid"></div></div></section><section class="card"><div class="card-head"><div class="card-title">训练建议</div><p class="card-desc">帮助你把“能听懂”转化成“能马上回应”。</p></div><div class="card-body grid" id="tipsArea"></div></section></section>
+      </main>
+    </div>
+  </div>
+<script>
+const GLOBAL_SPEED_BOOST = 0.98;
+const MODE_META = {
+  neutro: { label: 'neutro', desc: '偏标准、偏清晰，适合先建立基础理解。', tags: ['标准', '清晰', '礼貌'] },
+  coloquial: { label: 'coloquial', desc: '更像欧洲葡语日常场景里会听到的自然说法，带常见口头语。', tags: ['日常口语', '自然', '欧洲葡语'] },
+  impaciente: { label: 'impaciente', desc: '更急、更直接、更不耐烦，但仍然不越界。', tags: ['急躁', '更直接', '有压力'] },
+  passivo: { label: 'passivo-agressivo', desc: '表面礼貌但带刺、冷嘲式表达；系统化加入 Pois, claro / Está visto / Lá está / Com certeza / Não deixa de ser interessante 等葡萄牙式阴阳怪气句式，用来训练识别和稳住场面。', tags: ['带刺', '冷嘲', '被动攻击'] }
+};
+const SCENARIOS = [
+      {
+            "id": "university_admin",
+            "label": "大学行政 / 学籍手续",
+            "place": "Serviços Académicos / Secretaria",
+            "context": "学籍、材料、窗口或邮件办理时，对方不耐烦或把责任推回给你。",
+            "pairs": [
+                  {
+                        "op": "O seu processo está incompleto, não podemos fazer nada.",
+                        "opZh": "您材料不全，没法处理",
+                        "resp": "Está bem, pode dizer-me exatamente que documento falta?",
+                        "respZh": "好的，能具体告诉我缺哪个文件吗？"
+                  },
+                  {
+                        "op": "Não é aqui o balcão certo, devia ter perguntado antes.",
+                        "opZh": "这不是对的窗口，您该提前问",
+                        "resp": "Compreendo, pode indicar-me então o serviço certo?",
+                        "respZh": "理解，能告诉我该去哪个部门吗？"
+                  },
+                  {
+                        "op": "Isso não se trata por email, tem de vir pessoalmente.",
+                        "opZh": "这事不接受邮件，得亲自来",
+                        "resp": "Muito bem, a quem devo dirigir-me para tratar disto pessoalmente?",
+                        "respZh": "好，那我该联系谁当面处理？"
+                  },
+                  {
+                        "op": "Devia saber isso, está escrito no site.",
+                        "opZh": "网站上写了，您该知道",
+                        "resp": "Vi o site, mas a informação não estava clara; pode explicar-me este ponto?",
+                        "respZh": "我看过网站但信息不清楚，能解释下吗？"
+                  },
+                  {
+                        "op": "Volte para a semana, agora não tenho tempo.",
+                        "opZh": "下周再来，现在没时间",
+                        "resp": "Compreendo que esteja ocupado, podemos marcar uma hora certa?",
+                        "respZh": "理解您忙，能约个具体时间吗？"
+                  }
+            ],
+            "strongerCore": [
+                  {
+                        "pt": "Com todo o respeito, podemos manter a conversa num tom calmo e focado na solução?",
+                        "zh": "恕我直言，我们能用冷静、聚焦解决方案的语气继续吗？"
+                  },
+                  {
+                        "pt": "Percebo o seu ponto, mas preciso de uma resposta concreta e verificável.",
+                        "zh": "我理解您的观点，但我需要一个具体、可核实的答复。"
+                  },
+                  {
+                        "pt": "Se não conseguirmos resolver isto agora, prefiro que fique registado por escrito.",
+                        "zh": "如果现在解决不了，我希望把这件事以书面形式记录下来。"
+                  }
+            ]
+      },
+      {
+            "id": "group_work",
+            "label": "小组作业 / 课堂讨论",
+            "place": "Trabalho de grupo / Aula",
+            "context": "小组讨论、课堂发言时被催促、否定或打断。",
+            "pairs": [
+                  {
+                        "op": "Não participaste muito, talvez seja melhor refazer a tua parte.",
+                        "opZh": "你没怎么参与，也许该重做你那部分",
+                        "resp": "Eu participo, só preciso de um pouco mais de tempo para formular as ideias.",
+                        "respZh": "我有参与，只是需要点时间表达想法"
+                  },
+                  {
+                        "op": "Não se percebe o que queres dizer, está demasiado confuso.",
+                        "opZh": "听不懂你想说什么，太混乱了",
+                        "resp": "Posso reformular se for preciso; diz-me que parte não ficou clara.",
+                        "respZh": "我可以重新表述，告诉我哪部分不清楚"
+                  },
+                  {
+                        "op": "Porque não disseste isso na aula? Teria sido mais simples.",
+                        "opZh": "上课怎么不说，会更简单",
+                        "resp": "Prefiro organizar as ideias antes de falar, mas tenho observações importantes.",
+                        "respZh": "我倾向先理清思路再说，但有重要意见"
+                  },
+                  {
+                        "op": "Se não dominas o assunto, deixa, tratamos nós dessa parte.",
+                        "opZh": "你不懂这部分，让我们来做",
+                        "resp": "Consigo perfeitamente tratar dessa parte; só preciso de um pouco mais de contexto.",
+                        "respZh": "这部分我能处理，多给点背景信息就行"
+                  },
+                  {
+                        "op": "Não temos tempo para esperar que encontres as palavras.",
+                        "opZh": "没时间等你想词",
+                        "resp": "Vou explicar isso com clareza; dá-me só uns segundos.",
+                        "respZh": "我会清楚表达，给我几秒钟"
+                  }
+            ],
+            "strongerCore": [
+                  {
+                        "pt": "Com todo o respeito, podemos manter a conversa num tom calmo e focado na solução?",
+                        "zh": "恕我直言，我们能用冷静、聚焦解决方案的语气继续吗？"
+                  },
+                  {
+                        "pt": "Percebo o seu ponto, mas preciso de uma resposta concreta e verificável.",
+                        "zh": "我理解您的观点，但我需要一个具体、可核实的答复。"
+                  },
+                  {
+                        "pt": "Se não conseguirmos resolver isto agora, prefiro que fique registado por escrito.",
+                        "zh": "如果现在解决不了，我希望把这件事以书面形式记录下来。"
+                  }
+            ]
+      },
+      {
+            "id": "professor",
+            "label": "导师 / 教授沟通",
+            "place": "Professor / Orientação",
+            "context": "向导师或教授请教时，被要求自己查、被压缩沟通时间。",
+            "pairs": [
+                  {
+                        "op": "Essa pergunta já foi feita, leia o programa da cadeira.",
+                        "opZh": "这问题已经问过了，看课程大纲",
+                        "resp": "Obrigado, consultei o programa, mas um ponto continua pouco claro; pode esclarecer?",
+                        "respZh": "谢谢，我看了大纲但有一点不清楚，能说明下吗？"
+                  },
+                  {
+                        "op": "Não me compete explicar isso em detalhe.",
+                        "opZh": "详细解释不是我该做的",
+                        "resp": "Compreendo, pode indicar-me um recurso ou alguém a contactar?",
+                        "respZh": "理解，能告诉我查阅资料或联系谁吗？"
+                  },
+                  {
+                        "op": "A este nível já devia saber isso.",
+                        "opZh": "这个水平该知道",
+                        "resp": "Está bem, pode indicar-me o documento certo para preencher essa lacuna?",
+                        "respZh": "好的，能指引我查阅相关资料吗？"
+                  },
+                  {
+                        "op": "Não tenho tempo para responder a cada email.",
+                        "opZh": "没时间回每封邮件",
+                        "resp": "Compreendo que esteja ocupado, qual seria a melhor forma de o contactar?",
+                        "respZh": "理解您忙，联系您的最佳方式是什么？"
+                  },
+                  {
+                        "op": "Falta rigor ao seu trabalho; falamos disso mais tarde, talvez.",
+                        "opZh": "作业缺乏严谨性，以后再说",
+                        "resp": "Gostaria de entender exatamente o que deve ser melhorado; podemos marcar um momento para falar?",
+                        "respZh": "我想清楚了解需要改进的地方，能约时间聊聊吗？"
+                  }
+            ],
+            "strongerCore": [
+                  {
+                        "pt": "Com todo o respeito, podemos manter a conversa num tom calmo e focado na solução?",
+                        "zh": "恕我直言，我们能用冷静、聚焦解决方案的语气继续吗？"
+                  },
+                  {
+                        "pt": "Percebo o seu ponto, mas preciso de uma resposta concreta e verificável.",
+                        "zh": "我理解您的观点，但我需要一个具体、可核实的答复。"
+                  },
+                  {
+                        "pt": "Se não conseguirmos resolver isto agora, prefiro que fique registado por escrito.",
+                        "zh": "如果现在解决不了，我希望把这件事以书面形式记录下来。"
+                  }
+            ]
+      },
+      {
+            "id": "work",
+            "label": "办公室 / 实习 / 工作",
+            "place": "Escritório / Estágio / Trabalho",
+            "context": "职场中被压制提问、实习生意见被轻视、对方不愿重复说明。",
+            "pairs": [
+                  {
+                        "op": "Não é mesmo o teu papel fazer essa pergunta.",
+                        "opZh": "这不是你该问的问题",
+                        "resp": "Está bem, a quem devo dirigir-me para este tipo de questão?",
+                        "respZh": "好的，这类问题该问谁？"
+                  },
+                  {
+                        "op": "Já te foi explicado, tenta acompanhar.",
+                        "opZh": "已经解释过了，你跟上点",
+                        "resp": "Pode recordar-me o ponto exato que não percebi?",
+                        "respZh": "能再说明下我没理解的具体点吗？"
+                  },
+                  {
+                        "op": "Os estagiários não devem dar a sua opinião aqui.",
+                        "opZh": "实习生不该发表意见",
+                        "resp": "Compreendo, mas penso que o meu feedback pode ser útil; posso partilhá-lo rapidamente?",
+                        "respZh": "理解，但我的反馈可能有用，能简单说一下吗？"
+                  },
+                  {
+                        "op": "Devias entender mais rápido, não é complicado.",
+                        "opZh": "理解快点，不难",
+                        "resp": "Prefiro entender bem antes de avançar; pode precisar este ponto?",
+                        "respZh": "我倾向先弄懂再继续，能说明这点吗？"
+                  },
+                  {
+                        "op": "Não temos tempo para reexplicar tudo.",
+                        "opZh": "没时间重新解释",
+                        "resp": "Compreendo que seja repetitivo para si; pode explicar mais uma vez ou indicar onde encontro isto por escrito?",
+                        "respZh": "理解对您是重复的，能再解释一次或告诉我书面资料在哪吗？"
+                  }
+            ],
+            "strongerCore": [
+                  {
+                        "pt": "Com todo o respeito, podemos manter a conversa num tom calmo e focado na solução?",
+                        "zh": "恕我直言，我们能用冷静、聚焦解决方案的语气继续吗？"
+                  },
+                  {
+                        "pt": "Percebo o seu ponto, mas preciso de uma resposta concreta e verificável.",
+                        "zh": "我理解您的观点，但我需要一个具体、可核实的答复。"
+                  },
+                  {
+                        "pt": "Se não conseguirmos resolver isto agora, prefiro que fique registado por escrito.",
+                        "zh": "如果现在解决不了，我希望把这件事以书面形式记录下来。"
+                  }
+            ]
+      },
+      {
+            "id": "manager",
+            "label": "上级 / 主管",
+            "place": "Chefias / Coordenação",
+            "context": "主管要求照做、不解释决定或不愿讨论细节。",
+            "pairs": [
+                  {
+                        "op": "Não estás em posição de questionar isso.",
+                        "opZh": "你没资格质疑这个",
+                        "resp": "Compreendo, só quero garantir que faço bem as coisas; pode ser mais específico?",
+                        "respZh": "理解，我只是想确保做对，能说明下吗？"
+                  },
+                  {
+                        "op": "Aqui funciona assim, ponto final.",
+                        "opZh": "这里就这样运作，没得商量",
+                        "resp": "Respeito a forma de fazer, só gostaria de entender a lógica para me adaptar melhor.",
+                        "respZh": "我尊重做法，只是想理解逻辑"
+                  },
+                  {
+                        "op": "Se não estás de acordo, o problema é teu.",
+                        "opZh": "你不同意是你的问题",
+                        "resp": "Compreendo a sua posição, pode explicar o raciocínio por detrás desta decisão?",
+                        "respZh": "理解您的立场，能解释下决定的理由吗？"
+                  },
+                  {
+                        "op": "Não temos tempo a perder com detalhes.",
+                        "opZh": "没时间纠结细节",
+                        "resp": "Os detalhes contam para fazer bem o trabalho; posso esclarecer rapidamente este ponto?",
+                        "respZh": "细节对做好工作很重要，能快速澄清下吗？"
+                  },
+                  {
+                        "op": "Devias simplesmente fazer o que te é pedido.",
+                        "opZh": "照做就行",
+                        "resp": "Estou pronto para o fazer, só quero ter a certeza de que entendi bem o pedido.",
+                        "respZh": "我愿意做，只是想确认理解清楚要求"
+                  }
+            ],
+            "strongerCore": [
+                  {
+                        "pt": "Com todo o respeito, podemos manter a conversa num tom calmo e focado na solução?",
+                        "zh": "恕我直言，我们能用冷静、聚焦解决方案的语气继续吗？"
+                  },
+                  {
+                        "pt": "Percebo o seu ponto, mas preciso de uma resposta concreta e verificável.",
+                        "zh": "我理解您的观点，但我需要一个具体、可核实的答复。"
+                  },
+                  {
+                        "pt": "Se não conseguirmos resolver isto agora, prefiro que fique registado por escrito.",
+                        "zh": "如果现在解决不了，我希望把这件事以书面形式记录下来。"
+                  }
+            ]
+      },
+      {
+            "id": "hr",
+            "label": "HR / 合同 / 工资",
+            "place": "Recursos Humanos / Contrato / Salário",
+            "context": "合同、工资单、系统错误或处理优先级被轻描淡写。",
+            "pairs": [
+                  {
+                        "op": "Está no contrato, devia tê-lo lido com atenção.",
+                        "opZh": "合同里写了，该仔细读",
+                        "resp": "Li bem o contrato, mas este ponto parece contradizer o meu recibo de vencimento; pode verificar?",
+                        "respZh": "我读了合同，但这点似乎和工资单矛盾，能查一下吗？"
+                  },
+                  {
+                        "op": "Agora já não se pode mudar nada, é tarde demais.",
+                        "opZh": "现在没法改了，太晚了",
+                        "resp": "Compreendo, mas este ponto tem um impacto real em mim; podemos encontrar uma solução?",
+                        "respZh": "理解，但这点确实影响到我，能找个解决办法吗？"
+                  },
+                  {
+                        "op": "Esse tipo de erro acontece muitas vezes, não é assim tão grave.",
+                        "opZh": "这种错误常发生，没那么严重",
+                        "resp": "Compreendo que seja frequente, mas para mim é importante corrigir isto.",
+                        "respZh": "理解这常发生，但对我来说纠正它很重要"
+                  },
+                  {
+                        "op": "Não comunicou isso a tempo.",
+                        "opZh": "您没及时反映",
+                        "resp": "Estou a reportar isto agora; em que prazo posso esperar uma resposta?",
+                        "respZh": "我现在反映，大概多久能有回复？"
+                  },
+                  {
+                        "op": "Isso não é mesmo prioridade neste momento.",
+                        "opZh": "这不是目前的重点",
+                        "resp": "Compreendo as suas prioridades, pode indicar quando este assunto poderá ser tratado?",
+                        "respZh": "理解您的工作重点，能告诉我大概什么时候能处理吗？"
+                  }
+            ],
+            "strongerCore": [
+                  {
+                        "pt": "Com todo o respeito, podemos manter a conversa num tom calmo e focado na solução?",
+                        "zh": "恕我直言，我们能用冷静、聚焦解决方案的语气继续吗？"
+                  },
+                  {
+                        "pt": "Percebo o seu ponto, mas preciso de uma resposta concreta e verificável.",
+                        "zh": "我理解您的观点，但我需要一个具体、可核实的答复。"
+                  },
+                  {
+                        "pt": "Se não conseguirmos resolver isto agora, prefiro que fique registado por escrito.",
+                        "zh": "如果现在解决不了，我希望把这件事以书面形式记录下来。"
+                  }
+            ]
+      },
+      {
+            "id": "housing",
+            "label": "房东 / 宿舍 / 物业",
+            "place": "Senhorio / Residência / Administração",
+            "context": "租房、维修、合同条款或物业响应缓慢。",
+            "pairs": [
+                  {
+                        "op": "Está escrito no contrato de arrendamento, não volto a falar disso.",
+                        "opZh": "合同里写了，不会再讨论",
+                        "resp": "Reli o contrato, mas pode indicar-me a cláusula exata sobre este ponto?",
+                        "respZh": "我重新看了合同，能指出具体哪条相关吗？"
+                  },
+                  {
+                        "op": "Não é problema meu se não entendeu.",
+                        "opZh": "您没理解不是我的问题",
+                        "resp": "Compreendo, mas este problema tem mesmo impacto no meu dia a dia; podemos falar sobre isso?",
+                        "respZh": "理解，但这点确实影响我的日常，能讨论下吗？"
+                  },
+                  {
+                        "op": "Os outros inquilinos nunca tiveram esse problema.",
+                        "opZh": "其他租客从没这个问题",
+                        "resp": "Talvez, mas no meu caso é realmente incómodo; pode ajudar-me a resolver isto?",
+                        "respZh": "也许是，但对我来说确实困扰，能帮我解决吗？"
+                  },
+                  {
+                        "op": "Não tenho tempo para vir reparar isso agora.",
+                        "opZh": "现在没时间来修",
+                        "resp": "Compreendo que esteja ocupado, quando seria possível passar por aqui?",
+                        "respZh": "理解您忙，什么时候能来呢？"
+                  },
+                  {
+                        "op": "Tem de se arranjar sozinho.",
+                        "opZh": "您自己想办法吧",
+                        "resp": "Está bem, o que me aconselha a fazer neste caso?",
+                        "respZh": "好，那您建议我怎么处理这个情况？"
+                  }
+            ],
+            "strongerCore": [
+                  {
+                        "pt": "Com todo o respeito, podemos manter a conversa num tom calmo e focado na solução?",
+                        "zh": "恕我直言，我们能用冷静、聚焦解决方案的语气继续吗？"
+                  },
+                  {
+                        "pt": "Percebo o seu ponto, mas preciso de uma resposta concreta e verificável.",
+                        "zh": "我理解您的观点，但我需要一个具体、可核实的答复。"
+                  },
+                  {
+                        "pt": "Se não conseguirmos resolver isto agora, prefiro que fique registado por escrito.",
+                        "zh": "如果现在解决不了，我希望把这件事以书面形式记录下来。"
+                  }
+            ]
+      },
+      {
+            "id": "bank",
+            "label": "银行 / 账户",
+            "place": "Banco / Conta",
+            "context": "账户类型、文件、系统限制或网点权限导致的业务卡住。",
+            "pairs": [
+                  {
+                        "op": "Este serviço não está disponível para o seu tipo de conta.",
+                        "opZh": "您这种账户没这项服务",
+                        "resp": "Está bem, que tipo de conta me daria acesso a este serviço?",
+                        "respZh": "好，哪种账户能享有这服务？"
+                  },
+                  {
+                        "op": "Devia ter perguntado isso antes de abrir a conta.",
+                        "opZh": "该开户前问",
+                        "resp": "Compreendo, onde posso obter essa informação no futuro?",
+                        "respZh": "理解，以后该去哪了解这类信息？"
+                  },
+                  {
+                        "op": "Isso não é tratado nesta agência.",
+                        "opZh": "这不是我们网点处理的",
+                        "resp": "Muito bem, pode indicar-me a agência ou o serviço certo a contactar?",
+                        "respZh": "好的，能告诉我该联系哪个网点吗？"
+                  },
+                  {
+                        "op": "O sistema não permite fazer isso agora.",
+                        "opZh": "系统现在不允许",
+                        "resp": "Compreendo a limitação do sistema; existe alguma alternativa para fazer esta operação?",
+                        "respZh": "理解系统限制，有别的办法办这个业务吗？"
+                  },
+                  {
+                        "op": "Sem esse documento específico não podemos fazer nada.",
+                        "opZh": "没有这个文件什么都做不了",
+                        "resp": "Está bem, pode precisar exatamente que documento é necessário?",
+                        "respZh": "好，能具体说明需要什么文件吗？"
+                  }
+            ],
+            "strongerCore": [
+                  {
+                        "pt": "Com todo o respeito, podemos manter a conversa num tom calmo e focado na solução?",
+                        "zh": "恕我直言，我们能用冷静、聚焦解决方案的语气继续吗？"
+                  },
+                  {
+                        "pt": "Percebo o seu ponto, mas preciso de uma resposta concreta e verificável.",
+                        "zh": "我理解您的观点，但我需要一个具体、可核实的答复。"
+                  },
+                  {
+                        "pt": "Se não conseguirmos resolver isto agora, prefiro que fique registado por escrito.",
+                        "zh": "如果现在解决不了，我希望把这件事以书面形式记录下来。"
+                  }
+            ]
+      },
+      {
+            "id": "clinic",
+            "label": "医院 / 诊所 / 前台",
+            "place": "Hospital / Clínica / Receção",
+            "context": "挂号、保险卡、科室、材料或解释不清导致的压力沟通。",
+            "pairs": [
+                  {
+                        "op": "Sem cartão de utente, não a podemos atender hoje.",
+                        "opZh": "没保险卡，今天不能给您看",
+                        "resp": "Está bem, o que devo fazer entretanto para ser atendida hoje?",
+                        "respZh": "好，那今天该怎么办才能看病？"
+                  },
+                  {
+                        "op": "Devia ter marcado consulta mais cedo.",
+                        "opZh": "该早点预约",
+                        "resp": "Compreendo, qual seria a data mais próxima disponível?",
+                        "respZh": "理解，最近能预约的时间是什么时候？"
+                  },
+                  {
+                        "op": "Não é aqui a especialidade certa.",
+                        "opZh": "这不是对应的科室",
+                        "resp": "Pode indicar-me a especialidade certa a consultar?",
+                        "respZh": "能告诉我该去哪个科室吗？"
+                  },
+                  {
+                        "op": "Não temos tempo para explicar cada detalhe médico.",
+                        "opZh": "没时间解释每个医学细节",
+                        "resp": "Compreendo, pode pelo menos explicar-me simplesmente o que se passa comigo?",
+                        "respZh": "理解，能至少简单解释下我的情况吗？"
+                  },
+                  {
+                        "op": "Volte com o processo completo, senão não podemos fazer nada.",
+                        "opZh": "材料齐了再来",
+                        "resp": "Está bem, pode dizer-me exatamente que documentos devo trazer?",
+                        "respZh": "好，具体该带哪些材料？"
+                  }
+            ],
+            "strongerCore": [
+                  {
+                        "pt": "Com todo o respeito, podemos manter a conversa num tom calmo e focado na solução?",
+                        "zh": "恕我直言，我们能用冷静、聚焦解决方案的语气继续吗？"
+                  },
+                  {
+                        "pt": "Percebo o seu ponto, mas preciso de uma resposta concreta e verificável.",
+                        "zh": "我理解您的观点，但我需要一个具体、可核实的答复。"
+                  },
+                  {
+                        "pt": "Se não conseguirmos resolver isto agora, prefiro que fique registado por escrito.",
+                        "zh": "如果现在解决不了，我希望把这件事以书面形式记录下来。"
+                  }
+            ]
+      },
+      {
+            "id": "immigration",
+            "label": "签证 / 外管 / 行政部门",
+            "place": "SEF/AIMA / Serviços Administrativos",
+            "context": "签证、居留、材料格式、期限和部门归属等行政压力场景。",
+            "pairs": [
+                  {
+                        "op": "O seu processo não cumpre os critérios, foi recusado.",
+                        "opZh": "不符合标准，被拒",
+                        "resp": "Pode indicar-me exatamente que critério não foi cumprido, para que eu possa corrigir?",
+                        "respZh": "能具体说明哪项不符合，以便我修正吗？"
+                  },
+                  {
+                        "op": "Devia ter entregue isso antes do prazo.",
+                        "opZh": "该在截止日期前提交",
+                        "resp": "Compreendo, existe a possibilidade de entregar documentos complementares apesar do atraso?",
+                        "respZh": "理解，尽管延迟，能补交材料吗？"
+                  },
+                  {
+                        "op": "Este documento não é válido neste formato.",
+                        "opZh": "文件格式无效",
+                        "resp": "Está bem, que formato seria aceitável para este documento?",
+                        "respZh": "好，这个文件需要什么格式才被接受？"
+                  },
+                  {
+                        "op": "Não podemos garantir nada quanto aos prazos.",
+                        "opZh": "处理时长不能保证",
+                        "resp": "Compreendo a incerteza, pode dar-me uma estimativa aproximada?",
+                        "respZh": "理解不确定性，能给个大致估计吗？"
+                  },
+                  {
+                        "op": "O seu caso não é tratado por este serviço.",
+                        "opZh": "您的情况不是我们部门处理",
+                        "resp": "Pode indicar-me o serviço certo a contactar para o meu caso?",
+                        "respZh": "能告诉我该联系哪个部门吗？"
+                  }
+            ],
+            "strongerCore": [
+                  {
+                        "pt": "Com todo o respeito, podemos manter a conversa num tom calmo e focado na solução?",
+                        "zh": "恕我直言，我们能用冷静、聚焦解决方案的语气继续吗？"
+                  },
+                  {
+                        "pt": "Percebo o seu ponto, mas preciso de uma resposta concreta e verificável.",
+                        "zh": "我理解您的观点，但我需要一个具体、可核实的答复。"
+                  },
+                  {
+                        "pt": "Se não conseguirmos resolver isto agora, prefiro que fique registado por escrito.",
+                        "zh": "如果现在解决不了，我希望把这件事以书面形式记录下来。"
+                  }
+            ]
+      },
+      {
+            "id": "customer_service",
+            "label": "客服 / 退款 / 订阅",
+            "place": "Apoio ao Cliente / Reembolso / Subscrição",
+            "context": "退款、申诉期限、订阅取消或客服转部门。",
+            "pairs": [
+                  {
+                        "op": "Isso não é reembolsável segundo as nossas condições.",
+                        "opZh": "按条款不能退款",
+                        "resp": "Pode indicar-me exatamente a cláusula das condições que se aplica ao meu caso?",
+                        "respZh": "能具体指出哪条条款适用于我的情况吗？"
+                  },
+                  {
+                        "op": "Já passou o prazo para fazer uma reclamação.",
+                        "opZh": "您超过申诉期限了",
+                        "resp": "Compreendo o prazo, mas esta é a razão do atraso; é possível abrir uma exceção?",
+                        "respZh": "理解期限，但这是延迟的原因，能例外处理吗？"
+                  },
+                  {
+                        "op": "Esse problema provavelmente vem do seu lado.",
+                        "opZh": "这问题可能是您那边的",
+                        "resp": "Verifiquei do meu lado e tudo parece correto; pode verificar novamente o sistema?",
+                        "respZh": "我这边检查过都正常，能再核查系统吗？"
+                  },
+                  {
+                        "op": "Não podemos cancelar uma subscrição já ativada.",
+                        "opZh": "已激活的订阅不能取消",
+                        "resp": "Compreendo a política, mas no meu caso particular, existe alguma solução alternativa?",
+                        "respZh": "理解政策，但这种特殊情况，有别的解决方案吗？"
+                  },
+                  {
+                        "op": "Tem de contactar outro serviço para isso.",
+                        "opZh": "这事得联系别的部门",
+                        "resp": "Está bem, pode dar-me o contacto exato do serviço certo?",
+                        "respZh": "好，能给我正确部门的联系方式吗？"
+                  }
+            ],
+            "strongerCore": [
+                  {
+                        "pt": "Com todo o respeito, podemos manter a conversa num tom calmo e focado na solução?",
+                        "zh": "恕我直言，我们能用冷静、聚焦解决方案的语气继续吗？"
+                  },
+                  {
+                        "pt": "Percebo o seu ponto, mas preciso de uma resposta concreta e verificável.",
+                        "zh": "我理解您的观点，但我需要一个具体、可核实的答复。"
+                  },
+                  {
+                        "pt": "Se não conseguirmos resolver isto agora, prefiro que fique registado por escrito.",
+                        "zh": "如果现在解决不了，我希望把这件事以书面形式记录下来。"
+                  }
+            ]
+      },
+      {
+            "id": "transport",
+            "label": "公共交通 / 查票 / 延误",
+            "place": "Comboio / Metro / Autocarro",
+            "context": "车票、验票、延误、折扣和时刻表问题。",
+            "pairs": [
+                  {
+                        "op": "O seu título de transporte não é válido.",
+                        "opZh": "您的票无效",
+                        "resp": "Pode explicar-me exatamente porque não é válido?",
+                        "respZh": "能具体解释下为什么无效吗？"
+                  },
+                  {
+                        "op": "Devia ter validado antes de entrar.",
+                        "opZh": "上车前该验票",
+                        "resp": "Não sabia que era preciso validar aqui; onde devo fazer isso da próxima vez?",
+                        "respZh": "我不知道要在这验票，下次该在哪验？"
+                  },
+                  {
+                        "op": "O atraso do comboio não é problema nosso.",
+                        "opZh": "火车延误不是我们的问题",
+                        "resp": "Compreendo, mas o atraso causou-me um transtorno real; existe algum recurso possível?",
+                        "respZh": "理解，但延误给我带来不便，有补救办法吗？"
+                  },
+                  {
+                        "op": "Não tem o desconto certo neste bilhete.",
+                        "opZh": "这票折扣不对",
+                        "resp": "Pode indicar-me como obter o desconto certo da próxima vez?",
+                        "respZh": "能告诉我下次怎么获得正确折扣吗？"
+                  },
+                  {
+                        "op": "Devia ter verificado os horários antes de partir.",
+                        "opZh": "出发前该查时刻表",
+                        "resp": "Está bem, onde posso consultar os horários atualizados da próxima vez?",
+                        "respZh": "好，下次该去哪查最新时刻表？"
+                  }
+            ],
+            "strongerCore": [
+                  {
+                        "pt": "Com todo o respeito, podemos manter a conversa num tom calmo e focado na solução?",
+                        "zh": "恕我直言，我们能用冷静、聚焦解决方案的语气继续吗？"
+                  },
+                  {
+                        "pt": "Percebo o seu ponto, mas preciso de uma resposta concreta e verificável.",
+                        "zh": "我理解您的观点，但我需要一个具体、可核实的答复。"
+                  },
+                  {
+                        "pt": "Se não conseguirmos resolver isto agora, prefiro que fique registado por escrito.",
+                        "zh": "如果现在解决不了，我希望把这件事以书面形式记录下来。"
+                  }
+            ]
+      },
+      {
+            "id": "security",
+            "label": "安保 / 警察 / 现场工作人员",
+            "place": "Segurança / Polícia / Staff",
+            "context": "现场规则、证件、许可和配合说明。",
+            "pairs": [
+                  {
+                        "op": "Não tem o direito de estar aqui.",
+                        "opZh": "您不该在这",
+                        "resp": "Está bem, pode explicar-me a regra exata sobre este local?",
+                        "respZh": "好，能解释下这地方的具体规定吗？"
+                  },
+                  {
+                        "op": "Mostre já os seus documentos.",
+                        "opZh": "马上出示证件",
+                        "resp": "Aqui estão os meus documentos. Há algum problema em particular?",
+                        "respZh": "这是我的证件，有什么具体问题吗？"
+                  },
+                  {
+                        "op": "Não se discute, é a regra.",
+                        "opZh": "没得讨论，这是规定",
+                        "resp": "Compreendo que seja a regra, pode indicar-me onde encontrar mais informação?",
+                        "respZh": "理解这是规定，能告诉我哪能查到更多信息吗？"
+                  },
+                  {
+                        "op": "Devia ter pedido autorização antes.",
+                        "opZh": "该提前申请许可",
+                        "resp": "Não sabia. Como devo proceder para pedir essa autorização da próxima vez?",
+                        "respZh": "我不知道，下次该怎么申请许可？"
+                  },
+                  {
+                        "op": "Não lhe cabe a si julgar a situação.",
+                        "opZh": "这不该由您判断",
+                        "resp": "Compreendo, só quero entender bem a situação para poder colaborar corretamente.",
+                        "respZh": "理解，我只是想弄清情况以便正确配合"
+                  }
+            ],
+            "strongerCore": [
+                  {
+                        "pt": "Com todo o respeito, podemos manter a conversa num tom calmo e focado na solução?",
+                        "zh": "恕我直言，我们能用冷静、聚焦解决方案的语气继续吗？"
+                  },
+                  {
+                        "pt": "Percebo o seu ponto, mas preciso de uma resposta concreta e verificável.",
+                        "zh": "我理解您的观点，但我需要一个具体、可核实的答复。"
+                  },
+                  {
+                        "pt": "Se não conseguirmos resolver isto agora, prefiro que fique registado por escrito.",
+                        "zh": "如果现在解决不了，我希望把这件事以书面形式记录下来。"
+                  }
+            ]
+      },
+      {
+            "id": "neighbors",
+            "label": "邻居 / 噪音 / 公共空间",
+            "place": "Vizinhos / Ruído / Espaços comuns",
+            "context": "噪音、公共空间、规则和邻里关系中的找茬与协商。",
+            "pairs": [
+                  {
+                        "op": "Não é assim tão alto, está a exagerar.",
+                        "opZh": "没那么吵，您夸张了",
+                        "resp": "Compreendo o seu ponto de vista, mas para mim isto é mesmo incómodo; podemos encontrar um meio-termo?",
+                        "respZh": "理解您的看法，但对我确实困扰，能找个折中办法吗？"
+                  },
+                  {
+                        "op": "Sempre fizemos assim, não lhe cabe mudar as regras.",
+                        "opZh": "一直都这样，不该您改规矩",
+                        "resp": "Compreendo a tradição, mas isto impede-me de descansar; podemos falar sobre isso?",
+                        "respZh": "理解传统，但影响我休息，能讨论下吗？"
+                  },
+                  {
+                        "op": "É o único a queixar-se.",
+                        "opZh": "只有您一个人抱怨",
+                        "resp": "Talvez, mas o ruído continua a ser um problema real para mim; pode baixar o volume depois de certa hora?",
+                        "respZh": "也许如此，但噪音确实困扰我，能在某个时间后调低音量吗？"
+                  },
+                  {
+                        "op": "Não é culpa nossa se as paredes são finas.",
+                        "opZh": "墙薄不是我们的错",
+                        "resp": "Compreendo, nesse caso pode ajudar-me a encontrar uma solução apesar das paredes finas?",
+                        "respZh": "理解，那能帮我想想墙薄的解决办法吗？"
+                  },
+                  {
+                        "op": "Se o incomoda, mude-se.",
+                        "opZh": "不爽就搬走",
+                        "resp": "Prefiro encontrar uma solução juntos antes de chegar a esse ponto; concorda em conversarmos sobre isto?",
+                        "respZh": "我更想一起找解决办法，方便聊聊吗？"
+                  }
+            ],
+            "strongerCore": [
+                  {
+                        "pt": "Com todo o respeito, podemos manter a conversa num tom calmo e focado na solução?",
+                        "zh": "恕我直言，我们能用冷静、聚焦解决方案的语气继续吗？"
+                  },
+                  {
+                        "pt": "Percebo o seu ponto, mas preciso de uma resposta concreta e verificável.",
+                        "zh": "我理解您的观点，但我需要一个具体、可核实的答复。"
+                  },
+                  {
+                        "pt": "Se não conseguirmos resolver isto agora, prefiro que fique registado por escrito.",
+                        "zh": "如果现在解决不了，我希望把这件事以书面形式记录下来。"
+                  }
+            ]
+      },
+      {
+            "id": "restaurant",
+            "label": "餐厅 / 咖啡馆",
+            "place": "Restaurante / Café",
+            "context": "点单、等待、菜单限制、账单或服务沟通。",
+            "pairs": [
+                  {
+                        "op": "Não mudamos a receita, é assim.",
+                        "opZh": "菜谱不改，规定如此",
+                        "resp": "Está bem, pode dizer-me que alternativa é possível?",
+                        "respZh": "好，能告诉我有什么替代选择吗？"
+                  },
+                  {
+                        "op": "Devia ter especificado isso ao fazer o pedido.",
+                        "opZh": "点单时该说清楚",
+                        "resp": "Compreendo, da próxima vez especifico logo no pedido; pode resolver isto por esta vez?",
+                        "respZh": "理解，下次会说清楚，这次能想想办法吗？"
+                  },
+                  {
+                        "op": "Não está na ementa, não podemos fazer nada.",
+                        "opZh": "菜单上没有，没法做",
+                        "resp": "Compreendo que não esteja na ementa; seria possível uma pequena variação?",
+                        "respZh": "理解菜单上没有，能稍微调整一下吗？"
+                  },
+                  {
+                        "op": "Há muito movimento agora, tem de esperar.",
+                        "opZh": "很忙，得等",
+                        "resp": "Compreendo que estejam com muito movimento; quanto tempo será preciso esperar, aproximadamente?",
+                        "respZh": "理解忙，大概要等多久？"
+                  },
+                  {
+                        "op": "Não é erro nosso, releia o seu pedido.",
+                        "opZh": "不是我们的错，看看您点的单",
+                        "resp": "Verifico com gosto, mas aqui está o que pedi; podemos ver juntos?",
+                        "respZh": "我可以再确认，这是我点的，能一起看看吗？"
+                  }
+            ],
+            "strongerCore": [
+                  {
+                        "pt": "Com todo o respeito, podemos manter a conversa num tom calmo e focado na solução?",
+                        "zh": "恕我直言，我们能用冷静、聚焦解决方案的语气继续吗？"
+                  },
+                  {
+                        "pt": "Percebo o seu ponto, mas preciso de uma resposta concreta e verificável.",
+                        "zh": "我理解您的观点，但我需要一个具体、可核实的答复。"
+                  },
+                  {
+                        "pt": "Se não conseguirmos resolver isto agora, prefiro que fique registado por escrito.",
+                        "zh": "如果现在解决不了，我希望把这件事以书面形式记录下来。"
+                  }
+            ]
+      },
+      {
+            "id": "interview",
+            "label": "面试 / 招聘沟通",
+            "place": "Entrevista / Recrutamento",
+            "context": "面试中被质疑经验、语言能力、本地候选人优势或反馈不足。",
+            "pairs": [
+                  {
+                        "op": "A sua experiência não corresponde bem a esta posição.",
+                        "opZh": "经验和职位不太匹配",
+                        "resp": "Compreendo a sua observação, posso explicar como a minha experiência se aplica ainda assim a esta posição?",
+                        "respZh": "理解您的看法，我能解释下我的经验如何适用这个岗位吗？"
+                  },
+                  {
+                        "op": "O seu português talvez não seja suficiente para esta função.",
+                        "opZh": "您的葡语可能不够这岗位用",
+                        "resp": "Continuo a melhorar a língua, e penso que as minhas competências técnicas compensam bem isso.",
+                        "respZh": "我在持续提升语言能力，认为专业技能能很好弥补"
+                  },
+                  {
+                        "op": "Temos muitos candidatos mais qualificados.",
+                        "opZh": "有很多更合适的候选人",
+                        "resp": "Compreensível; o que poderia, na sua opinião, fazer a diferença no meu perfil?",
+                        "respZh": "可以理解，您觉得我哪方面能有优势？"
+                  },
+                  {
+                        "op": "Porque deveríamos contratá-lo em vez de um candidato local?",
+                        "opZh": "为什么该雇您而不是本地人？",
+                        "resp": "Posso trazer uma perspetiva e competências diferentes; quer que eu desenvolva esse ponto?",
+                        "respZh": "我能带来不同的视角和技能，想让我详细说说吗？"
+                  },
+                  {
+                        "op": "Não poderemos dar-lhe um feedback detalhado.",
+                        "opZh": "没法给详细反馈",
+                        "resp": "Compreendo, seria possível ter pelo menos um feedback geral para eu melhorar?",
+                        "respZh": "理解，能至少给个大致反馈方便我提升吗？"
+                  }
+            ],
+            "strongerCore": [
+                  {
+                        "pt": "Com todo o respeito, podemos manter a conversa num tom calmo e focado na solução?",
+                        "zh": "恕我直言，我们能用冷静、聚焦解决方案的语气继续吗？"
+                  },
+                  {
+                        "pt": "Percebo o seu ponto, mas preciso de uma resposta concreta e verificável.",
+                        "zh": "我理解您的观点，但我需要一个具体、可核实的答复。"
+                  },
+                  {
+                        "pt": "Se não conseguirmos resolver isto agora, prefiro que fique registado por escrito.",
+                        "zh": "如果现在解决不了，我希望把这件事以书面形式记录下来。"
+                  }
+            ]
+      }
+];
+const PHRASE_BANK_BASE = [
+      {
+            "title": "先稳住局面",
+            "items": [
+                  {
+                        "pt": "Um momento, se faz favor.",
+                        "zh": "请稍等一下。"
+                  },
+                  {
+                        "pt": "Percebi o que está a dizer.",
+                        "zh": "我明白您的意思。"
+                  },
+                  {
+                        "pt": "Deixe-me responder com calma.",
+                        "zh": "请让我冷静地回应一下。"
+                  }
+            ]
+      },
+      {
+            "title": "礼貌设边界",
+            "items": [
+                  {
+                        "pt": "Peço-lhe que fale comigo num tom normal.",
+                        "zh": "请您用正常语气和我说话。"
+                  },
+                  {
+                        "pt": "Podemos falar sobre o assunto sem levantar a voz.",
+                        "zh": "我们可以不提高音量地讨论这件事。"
+                  },
+                  {
+                        "pt": "Com esse tom, fica mais difícil resolver o problema.",
+                        "zh": "用这种语气更难解决问题。"
+                  }
+            ]
+      },
+      {
+            "title": "拉回事实与流程",
+            "items": [
+                  {
+                        "pt": "Qual é exatamente o próximo passo?",
+                        "zh": "具体下一步是什么？"
+                  },
+                  {
+                        "pt": "Pode indicar-me isso por escrito?",
+                        "zh": "能给我书面说明吗？"
+                  },
+                  {
+                        "pt": "Vamos separar os factos das interpretações.",
+                        "zh": "我们把事实和解读分开看。"
+                  }
+            ]
+      },
+      {
+            "title": "推进解决方案",
+            "items": [
+                  {
+                        "pt": "Que alternativa concreta existe neste caso?",
+                        "zh": "这种情况下有什么具体替代方案？"
+                  },
+                  {
+                        "pt": "Quem é a pessoa certa para tratar disto?",
+                        "zh": "这件事该由谁负责处理？"
+                  },
+                  {
+                        "pt": "Prefiro resolver isto agora de forma clara.",
+                        "zh": "我更希望现在就把这件事说清楚并解决。"
+                  }
+            ]
+      }
+];
+const state = { sceneId: 'all', styleMode: 'neutro', baseSpeed: 1.00, showSubtitles: false, showChinese: true, timer: 8, running: false, voices: [], portugueseVoice: null, currentScene: null, round: null, intervalId: null, isRecording: false, recordingSeconds: 0, recordedUrl: '', isShadowing: false, shadowPhase: '待机', shadowTarget: '', recordingTarget: '暂未指定', meterAnim: 0 };
+const refs = { recorder: null, stream: null, chunks: [], meterTimer: null, shadowTimer: null, recordingTimer: null, objectUrl: null };
+const $ = (id) => document.getElementById(id);
+function randomOf(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+function formatTime(sec){ const m = Math.floor(sec/60); const s = sec % 60; return `${m}:${String(s).padStart(2,'0')}`; }
+function effectiveRate(extra = 0){ return Math.min(2.2, Math.max(0.75, state.baseSpeed * GLOBAL_SPEED_BOOST + extra)); }
+function getFilteredScenes(){ return state.sceneId === 'all' ? SCENARIOS : SCENARIOS.filter(s => s.id === state.sceneId); }
+function capitaliseFirst(str){ return str ? str.charAt(0).toUpperCase() + str.slice(1) : str; }
+function lowerFirst(str){ return str ? str.charAt(0).toLowerCase() + str.slice(1) : str; }
+function applyStyle(text, mode, role){
+  let t = text.trim(); const markers = [];
+  if (mode === 'neutro') { t = t.replace(/\s+/g, ' ').trim(); }
+  if (mode === 'coloquial') {
+    if (role === 'opener' && Math.random() < 0.48 && !/^(Olhe|Pronto|Repare)/i.test(t)) { t = randomOf(['Olhe, ', 'Pronto, ', 'Repare, ']) + lowerFirst(t); markers.push('olhe/pronto'); }
+    t = t.replace(/pode indicar-me/gi, 'pode dizer-me').replace(/Compreendo/gi, 'Percebo').replace(/Muito bem/gi, 'Está bem');
+    if (Math.random() < 0.25 && !/se faz favor/i.test(t)) { t += ' Se faz favor.'; markers.push('se faz favor'); }
+  }
+  if (mode === 'impaciente') {
+    if (role === 'opener' && !/francamente|honestamente/i.test(t) && Math.random() < 0.55) { t = randomOf(['Francamente, ', 'Honestamente, ', 'Vamos lá ver, ']) + lowerFirst(t); markers.push('francamente'); }
+    if (role === 'opener' && Math.random() < 0.35 && !/não dá para continuar assim/i.test(t)) { t += ' Não dá para continuar assim.'; markers.push('não dá para continuar assim'); }
+    if (role !== 'opener') { t = t.replace(/Gostaria de/gi, 'Quero').replace(/seria possível/gi, 'é possível'); }
+  }
+  if (mode === 'passivo') {
+    const ptPassiveOpeners = [
+      'Pois, claro, ',
+      'Ah, está bem, ',
+      'Com certeza, ',
+      'Está visto, ',
+      'Curioso, ',
+      'Interessante, ',
+      'É engraçado, ',
+      'Pois, lá está, '
+    ];
+    const ptPassiveClosers = [
+      ' Pois, claro.',
+      ' Lá está.',
+      ' Como é evidente.',
+      ' Está visto.',
+      ' Curioso, de facto.',
+      ' Não deixa de ser interessante.',
+      ' Pois, imagino.',
+      ' Com certeza.'
+    ];
+    const ptPassiveMiddle = [
+      'não deixa de ser curioso, mas ',
+      'é interessante como, de repente, ',
+      'pelos vistos, ',
+      'como é evidente, '
+    ];
+    if (role === 'opener') {
+      if (Math.random() < 0.86 && !/pois|curioso|interessante|claro|está visto|com certeza|engraçado/i.test(t)) {
+        t = randomOf(ptPassiveOpeners) + lowerFirst(t);
+        markers.push('português passivo-agressivo');
+      }
+      if (Math.random() < 0.38 && !/não deixa de ser|pelos vistos|como é evidente/i.test(t)) {
+        t = randomOf(ptPassiveMiddle) + lowerFirst(t);
+        markers.push('ironia portuguesa');
+      }
+      if (Math.random() < 0.58 && !/Lá está|Está visto|Com certeza|Não deixa de ser interessante|Pois, claro/i.test(t)) {
+        t += randomOf(ptPassiveClosers);
+        markers.push('fecho passivo-agressivo');
+      }
+    }
+    if (role !== 'opener') {
+      if (Math.random() < 0.46 && !/^Com todo o respeito/i.test(t)) {
+        t = 'Com todo o respeito, ' + lowerFirst(t);
+        markers.push('com todo o respeito');
+      }
+      if (Math.random() < 0.28 && !/para evitar mal-entendidos/i.test(t)) {
+        t += ' Para evitar mal-entendidos.';
+        markers.push('limite elegante');
+      }
+    }
+  }
+  t = t.replace(/\s+,/g, ',').replace(/\s+\./g, '.').replace(/\s+/g, ' ').trim();
+  return { text: capitaliseFirst(t), markers };
+}
+function createRound(scene){
+  const pair = randomOf(scene.pairs); const strongerBase = randomOf(scene.strongerCore);
+  const openerStyled = applyStyle(pair.op, state.styleMode, 'opener');
+  const responseMode = state.styleMode === 'impaciente' ? 'coloquial' : state.styleMode;
+  const responseStyled = applyStyle(pair.resp, responseMode, 'response');
+  const strongerStyled = applyStyle(strongerBase.pt, state.styleMode, 'stronger');
+  return { opener: { pt: openerStyled.text, zh: pair.opZh, markers: openerStyled.markers }, response: { pt: responseStyled.text, zh: pair.respZh, markers: responseStyled.markers }, stronger: { pt: strongerStyled.text, zh: strongerBase.zh, markers: strongerStyled.markers } };
+}
+function buildPhraseBank(){ return PHRASE_BANK_BASE.map(group => ({ title: group.title, items: group.items.map(item => { const styled = applyStyle(item.pt, state.styleMode, 'response'); return { pt: styled.text, zh: item.zh }; }) })); }
+function loadPortugueseVoice(){
+  const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+  const ptVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('pt'));
+  const ptPT = ptVoices.filter(v => v.lang.toLowerCase().replace('_','-').startsWith('pt-pt'));
+  state.portugueseVoice = ptPT.find(v => /natural|google|microsoft|premium/i.test(v.name)) || ptPT[0] || ptVoices[0] || null;
+  state.voices = ptVoices;
+}
+function speak(text, rate, onEnd){
+  if (!('speechSynthesis' in window)) { alert('当前浏览器不支持 TTS，建议使用 Chrome / Edge / Safari。'); return; }
+  window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = state.portugueseVoice ? state.portugueseVoice.lang : 'pt-PT'; u.rate = typeof rate === 'number' ? rate : effectiveRate(); u.volume = 1; if (state.portugueseVoice) u.voice = state.portugueseVoice; if (typeof onEnd === 'function') u.onend = onEnd; window.speechSynthesis.speak(u);
+}
+function resetTimerDisplay(){ $('timerValue').textContent = `${state.timer}s`; $('timerBox').classList.toggle('running', state.running); }
+function clearMainTimer(){ if (state.intervalId) { clearInterval(state.intervalId); state.intervalId = null; } }
+function startCountdown(){ clearMainTimer(); state.timer = 8; state.running = true; resetTimerDisplay(); state.intervalId = setInterval(() => { state.timer -= 1; if (state.timer <= 0) { state.timer = 0; state.running = false; clearMainTimer(); } resetTimerDisplay(); }, 1000); }
+function updateRecordingStatus(text){ $('recordingStatus').textContent = `录音状态：${text}`; }
+function updateRecordMeter(){ $('recordMeter').style.width = `${state.meterAnim}%`; }
+function startMeterAnimation(){ stopMeterAnimation(); refs.meterTimer = setInterval(() => { state.meterAnim = (state.meterAnim + 13) % 100; updateRecordMeter(); }, 180); }
+function stopMeterAnimation(){ if (refs.meterTimer) clearInterval(refs.meterTimer); refs.meterTimer = null; state.meterAnim = 0; updateRecordMeter(); }
+function setAudioUrl(url){ const audio = $('userAudio'); if (url) { audio.src = url; audio.style.display = 'block'; } else { audio.removeAttribute('src'); audio.style.display = 'none'; } }
+function cleanupMedia(){ if (refs.stream) { refs.stream.getTracks().forEach(track => track.stop()); refs.stream = null; } refs.recorder = null; }
+function clearRecordingTimer(){ if (refs.recordingTimer) clearInterval(refs.recordingTimer); refs.recordingTimer = null; }
+async function startRecording(label, targetText){
+  if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof MediaRecorder !== 'undefined')) { alert('当前浏览器不支持麦克风录音。建议使用最新版 Chrome / Edge。'); return false; }
+  if (state.isRecording) return false;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true }); refs.stream = stream; refs.chunks = [];
+    const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : (MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : 'audio/webm');
+    const recorder = new MediaRecorder(stream, { mimeType }); refs.recorder = recorder;
+    recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) refs.chunks.push(e.data); };
+    recorder.onstop = () => { const blob = new Blob(refs.chunks, { type: recorder.mimeType || 'audio/webm' }); if (refs.objectUrl) URL.revokeObjectURL(refs.objectUrl); refs.objectUrl = URL.createObjectURL(blob); state.recordedUrl = refs.objectUrl; setAudioUrl(state.recordedUrl); state.isRecording = false; clearRecordingTimer(); stopMeterAnimation(); updateRecordingStatus('已完成，可回放'); cleanupMedia(); };
+    recorder.start(); state.isRecording = true; state.recordingSeconds = 0; $('recordTime').textContent = formatTime(0); state.recordingTarget = targetText || '自由录音'; $('recordingTarget').textContent = state.recordingTarget; updateRecordingStatus(label || '录音中'); startMeterAnimation(); refs.recordingTimer = setInterval(() => { state.recordingSeconds += 1; $('recordTime').textContent = formatTime(state.recordingSeconds); }, 1000); return true;
+  } catch (err) { console.error(err); updateRecordingStatus('无法访问麦克风，请检查权限'); cleanupMedia(); return false; }
+}
+function stopRecording(){ if (refs.recorder && refs.recorder.state !== 'inactive') refs.recorder.stop(); state.isRecording = false; }
+function clearRecording(){ if (refs.objectUrl) URL.revokeObjectURL(refs.objectUrl); refs.objectUrl = null; state.recordedUrl = ''; setAudioUrl(''); state.recordingSeconds = 0; $('recordTime').textContent = formatTime(0); state.recordingTarget = '暂未指定'; $('recordingTarget').textContent = state.recordingTarget; updateRecordingStatus('待机'); stopMeterAnimation(); }
+function playRecorded(){ if (state.recordedUrl) $('userAudio').play(); }
+async function startShadowing(text, label){
+  if (state.isShadowing || state.isRecording) return; state.isShadowing = true; state.shadowTarget = text; $('shadowTarget').textContent = text; state.shadowPhase = '准备中：先听一遍慢速示范'; $('shadowPhase').textContent = `状态：${state.shadowPhase}`; clearRecording();
+  speak(text, Math.max(0.88, effectiveRate() - 0.18), async () => { state.shadowPhase = '开始跟读：已开启录音并播放原句'; $('shadowPhase').textContent = `状态：${state.shadowPhase}`; const ok = await startRecording(label || '跟读录音', text); if (!ok) { state.isShadowing = false; state.shadowPhase = '录音失败'; $('shadowPhase').textContent = `状态：${state.shadowPhase}`; return; } speak(text, effectiveRate(0.02)); const timeout = Math.max(2600, text.length * 80); refs.shadowTimer = setTimeout(() => { stopRecording(); state.isShadowing = false; state.shadowPhase = '跟读完成：可以回放自己的录音'; $('shadowPhase').textContent = `状态：${state.shadowPhase}`; }, timeout); });
+}
+function cancelShadowing(){ if (refs.shadowTimer) clearTimeout(refs.shadowTimer); refs.shadowTimer = null; if ('speechSynthesis' in window) window.speechSynthesis.cancel(); if (state.isRecording) stopRecording(); state.isShadowing = false; state.shadowPhase = '已取消'; const node = $('shadowPhase'); if (node) node.textContent = `状态：${state.shadowPhase}`; }
+function renderSelect(){ const sel = $('sceneSelect'); sel.innerHTML = ''; const allOpt = document.createElement('option'); allOpt.value = 'all'; allOpt.textContent = '随机全部场景'; sel.appendChild(allOpt); SCENARIOS.forEach(s => { const opt = document.createElement('option'); opt.value = s.id; opt.textContent = `${s.label} / ${s.place}`; sel.appendChild(opt); }); sel.value = state.sceneId; $('modeSelect').value = state.styleMode; }
+function renderModeMeta(){ const meta = MODE_META[state.styleMode]; $('modeDesc').textContent = meta.desc; const wrap = $('modeTags'); wrap.innerHTML = ''; meta.tags.forEach(tag => { const span = document.createElement('span'); span.className = 'tag'; span.textContent = tag; wrap.appendChild(span); }); }
+function renderMain(){
+  const scene = state.currentScene; const round = state.round; $('sceneTitle').textContent = `${scene.label} · ${scene.place}`; $('sceneContext').textContent = scene.context; $('speedLabel').textContent = `${state.baseSpeed.toFixed(2)}x`; $('speedRange').value = String(state.baseSpeed.toFixed(2)); $('sceneSelect').value = state.sceneId; $('modeSelect').value = state.styleMode; $('switchSubtitles').classList.toggle('on', state.showSubtitles); $('switchChinese').classList.toggle('on', state.showChinese);
+  const openerText = $('openerText'); const openerNoSubtitle = $('openerNoSubtitle'); if (state.showSubtitles) { openerText.style.display = 'block'; openerNoSubtitle.style.display = 'none'; openerText.textContent = round.opener.pt; } else { openerText.style.display = 'none'; openerNoSubtitle.style.display = 'block'; }
+  $('openerZh').textContent = state.showChinese ? round.opener.zh : ''; $('responseText').textContent = round.response.pt; $('responseZh').textContent = state.showChinese ? round.response.zh : ''; $('strongerText').textContent = round.stronger.pt; $('strongerZh').textContent = state.showChinese ? round.stronger.zh : ''; renderModeMeta(); renderPhrases(); renderTips(); resetTimerDisplay();
+}
+function renderPhrases(){ const wrap = $('phraseGrid'); wrap.innerHTML = ''; buildPhraseBank().forEach(group => { const div = document.createElement('div'); div.className = 'group'; div.innerHTML = `<div class="group-title">${group.title}</div>`; group.items.forEach(item => { const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'phrase-item'; btn.innerHTML = `<div class="phrase-de">${item.pt}</div>${state.showChinese ? `<div class="phrase-zh">${item.zh}</div>` : ''}`; btn.addEventListener('click', () => speak(item.pt, effectiveRate())); div.appendChild(btn); }); wrap.appendChild(div); }); }
+function renderTips(){ const root = $('tipsArea'); root.innerHTML = ''; const blocks = [{cls:'tip-box', title:'三步公式', html:'<div>① 承接信息：<strong>Percebi o que está a dizer.</strong></div><div>② 设定边界：<strong>Peço-lhe que fale comigo num tom normal.</strong></div><div>③ 推动解决：<strong>Qual é exatamente o próximo passo?</strong></div>'}, {cls:'tip-box', title:'怎么用四档模式', html:'<ul><li><strong>neutro</strong>：先听懂内容。</li><li><strong>coloquial</strong>：练欧洲葡语真实口语节奏和语气词。</li><li><strong>impaciente</strong>：练高压环境下的理解能力。</li><li><strong>passivo-agressivo</strong>：识别表面礼貌但带刺的表达，并稳住回应。</li></ul>'}, {cls:'tip-box green', title:'现实里更安全的升级方式', html:'<ul><li>要求对方重复、放慢、给出书面说明或具体下一步。</li><li>需要时要求负责人、前台主管、HR、安保或客服编号。</li><li>如果对方逼近、持续威吓或让你感到不安全：结束对话并离开，必要时寻求现场帮助。</li></ul>'}]; blocks.forEach(b => { const div = document.createElement('div'); div.className = b.cls; div.innerHTML = `<div class="tip-title">${b.title}</div>${b.html}`; root.appendChild(div); }); }
+function renewRound(){ const scenes = getFilteredScenes(); state.currentScene = randomOf(scenes); state.round = createRound(state.currentScene); clearMainTimer(); state.running = false; state.timer = 8; cancelShadowing(); renderMain(); }
+function updateVoiceStatus(){ const node = $('voiceStatus'); if (!('speechSynthesis' in window)) { node.textContent = '语音状态：当前浏览器不支持 TTS。建议使用最新版 Chrome / Edge / Safari。'; return; } const voice = state.portugueseVoice; node.textContent = voice ? `语音状态：已载入葡语语音 → ${voice.name} (${voice.lang})` : '语音状态：浏览器已启用 TTS，但暂未找到理想的 pt-PT 语音；将尝试使用系统默认葡语朗读。'; }
+function loadVoices(){ if (!('speechSynthesis' in window)) return; loadPortugueseVoice(); updateVoiceStatus(); }
+function bindEvents(){ $('sceneSelect').addEventListener('change', e => { state.sceneId = e.target.value; renewRound(); }); $('modeSelect').addEventListener('change', e => { state.styleMode = e.target.value; renewRound(); }); $('speedRange').addEventListener('input', e => { state.baseSpeed = parseFloat(e.target.value); $('speedLabel').textContent = `${state.baseSpeed.toFixed(2)}x`; }); $('toggleSubtitles').addEventListener('click', () => { state.showSubtitles = !state.showSubtitles; renderMain(); }); $('toggleChinese').addEventListener('click', () => { state.showChinese = !state.showChinese; renderMain(); }); $('btnNext').addEventListener('click', renewRound); $('btnNext2').addEventListener('click', renewRound); $('btnReset').addEventListener('click', () => { clearMainTimer(); state.running = false; state.timer = 8; resetTimerDisplay(); cancelShadowing(); if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }); $('btnStart').addEventListener('click', () => { startCountdown(); speak(state.round.opener.pt, effectiveRate(0.08)); }); $('btnDrill').addEventListener('click', () => { startCountdown(); speak(state.round.opener.pt, effectiveRate(0.08)); }); $('playOpener').addEventListener('click', () => speak(state.round.opener.pt, effectiveRate(0.08))); $('playResponse').addEventListener('click', () => speak(state.round.response.pt, effectiveRate())); $('playStronger').addEventListener('click', () => speak(state.round.stronger.pt, effectiveRate())); $('btnRecordFree').addEventListener('click', () => startRecording('自由录音中', '自由录音')); $('btnStopRecord').addEventListener('click', stopRecording); $('btnPlayRecord').addEventListener('click', playRecorded); $('btnClearRecord').addEventListener('click', clearRecording); $('btnShadowOpener').addEventListener('click', () => startShadowing(state.round.opener.pt, '跟读对方台词')); $('btnShadowResponse').addEventListener('click', () => startShadowing(state.round.response.pt, '跟读推荐回应')); $('btnShadowStrong').addEventListener('click', () => startShadowing(state.round.stronger.pt, '跟读边界表达')); $('btnCancelShadow').addEventListener('click', cancelShadowing); window.addEventListener('beforeunload', () => { cancelShadowing(); clearMainTimer(); cleanupMedia(); if (refs.objectUrl) URL.revokeObjectURL(refs.objectUrl); }); }
+function init(){ renderSelect(); bindEvents(); renewRound(); updateRecordingStatus('待机'); if ('speechSynthesis' in window) { loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; } else { updateVoiceStatus(); } $('recordingTarget').textContent = state.recordingTarget; $('shadowTarget').textContent = '当前未开始跟读'; $('shadowPhase').textContent = '状态：待机'; $('modeDesc').textContent = MODE_META[state.styleMode].desc; }
+init();
+</script>
+</body>
+</html>
